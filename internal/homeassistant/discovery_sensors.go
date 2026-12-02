@@ -126,5 +126,34 @@ func generateSensorDiscoveryPayload(appVersion string, info DeviceInfo) []Sensor
 		}...)
 	}
 
+	for _, pv := range info.PvInputs {
+		sensors = append(sensors, []Sensor{
+			{
+				Name:              fmt.Sprintf("%s Voltage", pv.Alias),
+				Icon:              IconSolarPower,
+				DeviceClass:       DeviceClassVoltage,
+				StateClass:        StateClassMeasurement,
+				StateTopic:        pv.StateTopic,
+				UnitOfMeasurement: UnitVolt,
+				ValueTemplate:     "{{ value_json.voltage_v }}",
+				UniqueId:          fmt.Sprintf("%s_%s_%s", info.SerialNumber, pv.Alias, "voltage"),
+				Device:            device,
+				Origin:            origin,
+			},
+			{
+				Name:              fmt.Sprintf("%s Current", pv.Alias),
+				Icon:              IconSolarPower,
+				DeviceClass:       DeviceClassCurrent,
+				StateClass:        StateClassMeasurement,
+				StateTopic:        pv.StateTopic,
+				UnitOfMeasurement: UnitAmpere,
+				ValueTemplate:     "{{ value_json.current_a }}",
+				UniqueId:          fmt.Sprintf("%s_%s_%s", info.SerialNumber, pv.Alias, "current"),
+				Device:            device,
+				Origin:            origin,
+			},
+		}...)
+	}
+
 	return sensors
 }

@@ -9,6 +9,8 @@ const (
 	DeviceClassTemperature  DeviceClass = "temperature"
 	DeviceClassPower        DeviceClass = "power"
 	DeviceClassConnectivity DeviceClass = "connectivity"
+	DeviceClassVoltage      DeviceClass = "voltage"
+	DeviceClassCurrent      DeviceClass = "current"
 )
 
 type StateClass string
@@ -25,6 +27,8 @@ const (
 	UnitWatt          Unit = "W"
 	UnitPercent       Unit = "%"
 	UnitCelsius       Unit = "°C"
+	UnitVolt          Unit = "V"
+	UnitAmpere        Unit = "A"
 )
 
 type Icon string

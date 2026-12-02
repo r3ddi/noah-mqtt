@@ -9,6 +9,12 @@ type DeviceInfo struct {
 	ParameterStateTopic   string
 	ParameterCommandTopic string
 	Batteries             []BatteryInfo
+	PvInputs              []PvInfo
+}
+
+type PvInfo struct {
+	Alias      string
+	StateTopic string
 }
 
 type BatteryInfo struct {

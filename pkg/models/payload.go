@@ -46,6 +46,12 @@ type BatteryPayload struct {
 	Temperature  float64 `json:"temp"`
 }
 
+// PvPayload holds the per-MPPT input values (PV1, PV2) reported by the Growatt web API.
+type PvPayload struct {
+	Voltage float64 `json:"voltage_v"`
+	Current float64 `json:"current_a"`
+}
+
 type ParameterPayload struct {
 	ChargingLimit  *float64 `json:"charging_limit,omitempty"`
 	DischargeLimit *float64 `json:"discharge_limit,omitempty"`

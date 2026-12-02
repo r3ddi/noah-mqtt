@@ -226,6 +226,15 @@ func (g *GrowattService) pollHistory(device models.NoahDevicePayload) {
 			for _, e := range g.endpoints {
 				e.PublishBatteryDetails(device, batteries)
 			}
+
+			// NOAH 2000 has two MPPTs; pv3/pv4 fields are always zero for this model.
+			pvs := []models.PvPayload{
+				{Voltage: historyData.Pv1Voltage, Current: historyData.Pv1Current},
+				{Voltage: historyData.Pv2Voltage, Current: historyData.Pv2Current},
+			}
+			for _, e := range g.endpoints {
+				e.PublishPvDetails(device, pvs)
+			}
 		}
 	}
 }
